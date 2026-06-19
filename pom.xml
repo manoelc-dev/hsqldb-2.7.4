@@ -11,8 +11,9 @@
 
   <name>HSQLDB</name>
   <description>Maven-converted source build of HSQLDB 2.7.4 (upstream is Ant-only).
-    Mirrors the upstream JDK-11 main jar: Servlet.java excluded, org.hsqldb
-    module-info included, no external dependencies.</description>
+    Mirrors the upstream JDK-11 main hsqldb.jar: includes the org.hsqldb module-info,
+    excludes Servlet.java and the test/sample/cmdline packages (cmdline ships in
+    sqltool.jar, not hsqldb.jar). No external dependencies.</description>
 
   <properties>
     <maven.compiler.release>11</maven.compiler.release>
@@ -26,6 +27,9 @@
         <directory>src</directory>
         <excludes>
           <exclude>**/*.java</exclude>
+          <exclude>org/hsqldb/test/**</exclude>
+          <exclude>org/hsqldb/sample/**</exclude>
+          <exclude>org/hsqldb/cmdline/**</exclude>
         </excludes>
       </resource>
     </resources>
@@ -37,6 +41,9 @@
         <configuration>
           <excludes>
             <exclude>org/hsqldb/server/Servlet.java</exclude>
+            <exclude>org/hsqldb/test/**</exclude>
+            <exclude>org/hsqldb/sample/**</exclude>
+            <exclude>org/hsqldb/cmdline/**</exclude>
           </excludes>
         </configuration>
       </plugin>
